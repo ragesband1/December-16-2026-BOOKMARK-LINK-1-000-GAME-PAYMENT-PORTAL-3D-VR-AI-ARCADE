@@ -1,0 +1,2149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BOOKMARK LINK 1,000 GAME PAYMENT PORTAL — 3D VR AI ARCADE</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Three.js r128 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Google Fonts: Orbitron & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --ocean-green: #00f5d4;
+      --ocean-deep: #021218;
+      --neon-cyan: #00bbf9;
+      --neon-pink: #f15bb5;
+      --neon-gold: #fee440;
+      --neon-purple: #9b5de5;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .font-arcade {
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #020b12;
+      color: #ecfeff;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* 3D VR Canvas Background */
+    #vr-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: auto;
+    }
+
+    /* Sparkler (Lusis) & Fireworks Overlay Canvas */
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    /* Animated Rainbow & Ocean Green Border Glow */
+    .rainbow-border {
+      position: relative;
+      background: rgba(4, 20, 29, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 1.25rem;
+      border: 2px solid transparent;
+      background-clip: padding-box;
+      box-shadow: 0 0 28px rgba(0, 245, 212, 0.18), inset 0 0 20px rgba(0, 187, 249, 0.08);
+    }
+
+    .rainbow-border::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      z-index: -1;
+      border-radius: 1.35rem;
+      background: linear-gradient(
+        125deg,
+        #00f5d4,
+        #00bbf9,
+        #9b5de5,
+        #f15bb5,
+        #fee440,
+        #00f5d4
+      );
+      background-size: 300% 300%;
+      animation: rainbowShift 6s linear infinite;
+    }
+
+    @keyframes rainbowShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .rainbow-text {
+      background: linear-gradient(90deg, #00f5d4, #00bbf9, #fee440, #f15bb5, #9b5de5, #00f5d4);
+      background-size: 250% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: rainbowShift 4s linear infinite;
+    }
+
+    .ocean-btn {
+      background: linear-gradient(135deg, #00f5d4 0%, #00bbf9 50%, #0077b6 100%);
+      color: #021218;
+      font-weight: 800;
+      transition: all 0.25s ease;
+      box-shadow: 0 0 18px rgba(0, 245, 212, 0.45);
+    }
+
+    .ocean-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 0 28px rgba(0, 245, 212, 0.8), 0 0 40px rgba(241, 91, 181, 0.45);
+    }
+
+    .viral-btn {
+      background: linear-gradient(90deg, #f15bb5, #9b5de5, #00bbf9, #00f5d4, #fee440);
+      background-size: 250% 250%;
+      animation: rainbowShift 3s ease infinite;
+      color: #021218;
+      font-weight: 900;
+      box-shadow: 0 0 24px rgba(241, 91, 181, 0.65);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .viral-btn:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 36px rgba(0, 245, 212, 0.9);
+    }
+
+    /* Strict Ellipsis / Dots Password Masking */
+    .secret-password-input {
+      -webkit-text-security: disc;
+      text-security: disc;
+      letter-spacing: 0.28em;
+      font-weight: 900;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(2, 18, 24, 0.7);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #00f5d4, #9b5de5);
+      border-radius: 9999px;
+    }
+
+    /* Modal Backdrop */
+    .modal-overlay {
+      background: rgba(1, 10, 16, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 14px rgba(0, 245, 212, 0.4); }
+      50% { box-shadow: 0 0 28px rgba(0, 245, 212, 0.9), 0 0 42px rgba(241, 91, 181, 0.5); }
+    }
+
+    .pulse-ocean {
+      animation: pulseGlow 2.4s infinite;
+    }
+  </style>
+</head>
+<body class="selection:bg-teal-400 selection:text-slate-950">
+
+  <!-- 3D VR Background Canvas -->
+  <canvas id="vr-canvas"></canvas>
+
+  <!-- Lusis (Sparkler) & Fireworks Particle Overlay -->
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- Main Interactive UI Container -->
+  <div id="app-shell" class="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 pointer-events-none">
+
+    <!-- Top Commercial Showcase Header -->
+    <header class="rainbow-border p-4 sm:p-6 mb-6 pointer-events-auto">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-teal-400/20 text-teal-300 border border-teal-400/40">
+              3D VR COMMERCIAL ARCADE EDITION
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-amber-400/20 text-amber-300 border border-amber-400/40">
+              ₱1 PESO = 1 GAME AT A TIME
+            </span>
+            <span id="offline-ready-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+              ● PERMANENT LOCAL STORAGE ACTIVE
+            </span>
+          </div>
+          <h1 class="font-arcade text-xl sm:text-3xl lg:text-4xl font-black tracking-tight rainbow-text">
+            BOOKMARK LINK 1,000 GAME PAYMENT PORTAL
+          </h1>
+          <p class="text-xs sm:text-sm text-cyan-100/80 mt-1">
+            Insert any Game URL (GitHub, itch.io, HTML5 Web Games), lock with Admin Password, monetize at <strong class="text-teal-300">₱1 Peso per Play</strong>, and track live AI Hardware Telemetry permanently.
+          </p>
+        </div>
+
+        <!-- Audio / AI Voice / 3D VR Controls & Exact 1,000 Counter -->
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+          <!-- Exact Numerical Bookmark Counter -->
+          <div class="bg-slate-950/90 border border-teal-400/50 rounded-2xl px-4 py-2.5 text-center min-w-[155px] pulse-ocean">
+            <div class="text-[10px] uppercase tracking-widest text-teal-300 font-bold">BOOKMARK CAPACITY</div>
+            <div id="bookmark-counter-display" class="font-arcade text-lg sm:text-2xl font-black text-white">
+              0 / 1,000
+            </div>
+          </div>
+
+          <!-- Music & SFX Toggle -->
+          <button id="btn-toggle-audio" type="button" class="p-3 rounded-2xl bg-slate-900/90 border border-cyan-400/40 hover:border-teal-300 text-cyan-200 text-xs font-bold flex flex-col items-center justify-center min-w-[84px] transition">
+            <span id="audio-icon" class="text-lg">🔊</span>
+            <span id="audio-label">SYNTH ON</span>
+          </button>
+
+          <!-- AI Voice Selector / Toggle -->
+          <button id="btn-cycle-voice" type="button" class="p-3 rounded-2xl bg-slate-900/90 border border-fuchsia-400/40 hover:border-fuchsia-300 text-fuchsia-200 text-xs font-bold flex flex-col items-center justify-center min-w-[110px] transition">
+            <span class="text-lg">🤖</span>
+            <span id="voice-mode-label">AI: AUTO MIX</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- AI Hardware Brain Live Status Banner -->
+      <div class="mt-4 pt-3 border-t border-teal-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2 text-teal-300">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-teal-400 animate-ping"></span>
+          <span class="font-arcade font-bold tracking-wider">AI HARDWARE BRAIN:</span>
+          <span id="ai-brain-status" class="text-cyan-100 font-medium">
+            System online. Drag 3D VR space to rotate camera. Ready to publish up to 1,000 permanent game links.
+          </span>
+        </div>
+        <div class="text-cyan-300/80 font-mono text-[11px]" id="live-clock-display">
+          --
+        </div>
+      </div>
+    </header>
+
+    <!-- Primary Navigation Bar (Publish | Playlist Game Settings | Operators Portal | Realtime Stamp History) -->
+    <nav class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6 pointer-events-auto">
+      <button id="nav-publish" type="button" class="nav-tab-btn active-tab p-3.5 rounded-2xl bg-teal-400 text-slate-950 font-arcade font-extrabold text-xs sm:text-sm tracking-wide shadow-lg transition flex items-center justify-center gap-2">
+        <span>➕</span>
+        <span>1. INSERT &amp; PUBLISH</span>
+      </button>
+
+      <button id="nav-playlist" type="button" class="nav-tab-btn p-3.5 rounded-2xl bg-slate-900/90 border border-teal-400/40 text-teal-200 hover:bg-slate-800 font-arcade font-extrabold text-xs sm:text-sm tracking-wide transition flex items-center justify-center gap-2">
+        <span>⚙️</span>
+        <span>2. PLAYLIST GAME SETTINGS</span>
+      </button>
+
+      <button id="nav-operators" type="button" class="nav-tab-btn p-3.5 rounded-2xl bg-slate-900/90 border border-fuchsia-400/40 text-fuchsia-200 hover:bg-slate-800 font-arcade font-extrabold text-xs sm:text-sm tracking-wide transition flex items-center justify-center gap-2">
+        <span>🕹️</span>
+        <span>3. OPERATORS PORTAL</span>
+      </button>
+
+      <button id="nav-history" type="button" class="nav-tab-btn p-3.5 rounded-2xl bg-slate-900/90 border border-amber-400/40 text-amber-200 hover:bg-slate-800 font-arcade font-extrabold text-xs sm:text-sm tracking-wide transition flex items-center justify-center gap-2">
+        <span>📜</span>
+        <span>4. REALTIME HISTORY</span>
+      </button>
+    </nav>
+
+    <!-- SECTION 1: INSERT & PUBLISH BOOKMARK LINK -->
+    <section id="section-publish" class="view-section rainbow-border p-5 sm:p-7 mb-6 pointer-events-auto">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5">
+        <div>
+          <h2 class="font-arcade text-lg sm:text-2xl font-black text-teal-300">
+            INSERT GAME BOOKMARK LINK (PERMANENT SAVE)
+          </h2>
+          <p class="text-xs sm:text-sm text-cyan-100/80 mt-0.5">
+            Paste any game link (GitHub Pages, WebGL, HTML5 Arcade, itch.io). Requires Admin Password upon publishing.
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="capacity-pill" class="px-3.5 py-1.5 rounded-xl bg-teal-500/20 border border-teal-400/40 text-teal-300 text-xs font-bold">
+            SLOTS AVAILABLE: 1,000
+          </span>
+        </div>
+      </div>
+
+      <form id="publish-form" class="grid grid-cols-1 md:grid-cols-12 gap-4">
+        <div class="md:col-span-4">
+          <label for="input-game-title" class="block text-xs font-bold uppercase tracking-wider text-teal-300 mb-1.5">
+            Game Title / Name *
+          </label>
+          <input
+            id="input-game-title"
+            type="text"
+            required
+            maxlength="80"
+            placeholder="e.g., Cyber Drift 3D (GitHub)"
+            class="w-full px-4 py-3.5 rounded-xl bg-slate-950/90 border border-teal-400/40 focus:border-teal-300 focus:outline-none text-white placeholder-slate-500 text-sm"
+          />
+        </div>
+
+        <div class="md:col-span-5">
+          <label for="input-game-url" class="block text-xs font-bold uppercase tracking-wider text-cyan-300 mb-1.5">
+            Game Link / URL (GitHub, Web Portal, etc.) *
+          </label>
+          <input
+            id="input-game-url"
+            type="url"
+            required
+            placeholder="https://username.github.io/my-game/"
+            class="w-full px-4 py-3.5 rounded-xl bg-slate-950/90 border border-cyan-400/40 focus:border-teal-300 focus:outline-none text-white placeholder-slate-500 text-sm"
+          />
+        </div>
+
+        <div class="md:col-span-3 flex items-end">
+          <button
+            id="btn-open-publish-auth"
+            type="submit"
+            class="w-full py-3.5 px-5 rounded-xl ocean-btn font-arcade text-xs sm:text-sm tracking-wider uppercase cursor-pointer"
+          >
+            🚀 PUBLISH GAME
+          </button>
+        </div>
+      </form>
+
+      <!-- Quick Starter Pack Loader (For Instant Commercial Demo / Testing) -->
+      <div class="mt-5 pt-4 border-t border-cyan-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="text-xs text-cyan-200/80">
+          <span class="font-bold text-amber-300">TIP:</span> Need sample arcade links right away to test the ₱1 Peso payment &amp; Viral Load portal?
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="btn-seed-demo" type="button" class="px-3.5 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-200 text-xs font-bold transition">
+            + Add 5 Demo Arcade Links (Requires Admin)
+          </button>
+          <button id="btn-goto-playlist-shortcut" type="button" class="px-3.5 py-2 rounded-xl bg-fuchsia-500/20 hover:bg-fuchsia-500/30 border border-fuchsia-400/40 text-fuchsia-200 text-xs font-bold transition">
+            Open Playlist Game Settings →
+          </button>
+        </div>
+      </div>
+
+      <!-- Recently Published Quick Preview Strip -->
+      <div class="mt-6">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-arcade text-xs sm:text-sm font-bold text-cyan-300 uppercase tracking-wider">
+            PERMANENTLY SAVED BOOKMARK LINKS (<span id="recent-count-label">0</span> / 1,000)
+          </h3>
+          <span class="text-[11px] text-teal-300">Click any published link to open Playlist Game Settings</span>
+        </div>
+        <div id="published-quick-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[320px] overflow-y-auto pr-1">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: PLAYLIST GAME SETTINGS (WITH VIRAL LOAD TRIGGER) -->
+    <section id="section-playlist" class="view-section hidden rainbow-border p-5 sm:p-7 mb-6 pointer-events-auto">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-teal-400/25">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-md bg-teal-400/20 text-teal-300 text-[11px] font-bold uppercase">
+            STEP 1 OF PLAY FLOW
+          </span>
+          <h2 class="font-arcade text-lg sm:text-2xl font-black text-white mt-1">
+            PLAYLIST GAME SETTINGS
+          </h2>
+          <p class="text-xs sm:text-sm text-cyan-100/80">
+            Browse your complete permanent playlist of published games (<span id="playlist-exact-count" class="font-bold text-teal-300">0 / 1,000</span>). Click <strong class="text-pink-300">VIRAL LOAD</strong> to launch the Operators Portal.
+          </p>
+        </div>
+
+        <!-- VIRAL LOAD ACTION BUTTON -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <input
+            id="playlist-search-input"
+            type="text"
+            placeholder="Search game # or title..."
+            class="px-4 py-3 rounded-xl bg-slate-950/90 border border-cyan-400/40 focus:border-teal-300 focus:outline-none text-white text-xs sm:text-sm"
+          />
+          <button
+            id="btn-viral-load"
+            type="button"
+            class="viral-btn px-6 py-3.5 rounded-xl font-arcade text-xs sm:text-sm tracking-wider uppercase flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span>⚡</span>
+            <span>VIRAL LOAD → OPERATORS</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Full Playlist Table / Grid -->
+      <div id="playlist-settings-grid" class="mt-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 max-h-[500px] overflow-y-auto pr-1">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- SECTION 3: OPERATORS PORTAL (UNLOCKED VIA VIRAL LOAD — 1 PESO = 1 GAME) -->
+    <section id="section-operators" class="view-section hidden rainbow-border p-5 sm:p-7 mb-6 pointer-events-auto">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-fuchsia-400/30">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-md bg-fuchsia-500/25 text-fuchsia-300 text-[11px] font-bold uppercase">
+              OPERATORS ARCADE LOBBY
+            </span>
+            <span class="px-2.5 py-0.5 rounded-md bg-amber-400/20 text-amber-300 text-[11px] font-bold uppercase">
+              PAY ₱1 PESO = 1 GAME AT A TIME
+            </span>
+          </div>
+          <h2 class="font-arcade text-lg sm:text-2xl font-black rainbow-text mt-1">
+            OPERATORS — BROWSE &amp; PLAY GAME PORTALS
+          </h2>
+          <p class="text-xs sm:text-sm text-cyan-100/80">
+            Select any Operator Game Portal below. Players must enter their <strong class="text-teal-300">Player Name</strong> and pay <strong class="text-amber-300">₱1 Peso</strong> to the Admin to enter the Admin Unlock Password.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <input
+            id="operators-search-input"
+            type="text"
+            placeholder="Filter operator portals..."
+            class="px-4 py-2.5 rounded-xl bg-slate-950/90 border border-fuchsia-400/40 focus:border-teal-300 focus:outline-none text-white text-xs sm:text-sm"
+          />
+          <button id="btn-back-to-settings" type="button" class="px-4 py-2.5 rounded-xl bg-slate-900 border border-teal-400/40 text-teal-300 text-xs font-bold hover:bg-slate-800 transition">
+            ← Playlist Settings
+          </button>
+        </div>
+      </div>
+
+      <!-- Operators Grid -->
+      <div id="operators-portal-grid" class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-h-[540px] overflow-y-auto pr-1">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- SECTION 4: REALTIME CURRENT STAMP HISTORY & AI HARDWARE TELEMETRY -->
+    <section id="section-history" class="view-section hidden rainbow-border p-5 sm:p-7 mb-6 pointer-events-auto">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-amber-400/30">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-md bg-amber-400/20 text-amber-300 text-[11px] font-bold uppercase">
+            PERMANENT LOCAL HARDWARE TELEMETRY
+          </span>
+          <h2 class="font-arcade text-lg sm:text-2xl font-black text-amber-300 mt-1">
+            REALTIME CURRENT STAMP HISTORY &amp; HIGHSCORES
+          </h2>
+          <p class="text-xs sm:text-sm text-cyan-100/80">
+            Automatically saved offline &amp; across refreshes. Tracks every ₱1 play, Player Name, Game Link, Status (Game Over / Resume / Completed / Closed Outside), Levels 1–100, and High Scores.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="bg-slate-950/90 border border-amber-400/40 rounded-xl px-4 py-2 text-right">
+            <div class="text-[10px] text-amber-300 uppercase font-bold">TOTAL SESSIONS LOGGED</div>
+            <div id="history-total-sessions" class="font-arcade text-lg font-black text-white">0</div>
+          </div>
+          <div class="bg-slate-950/90 border border-emerald-400/40 rounded-xl px-4 py-2 text-right">
+            <div class="text-[10px] text-emerald-300 uppercase font-bold">TOTAL REVENUE (₱1/GAME)</div>
+            <div id="history-total-pesos" class="font-arcade text-lg font-black text-emerald-300">₱0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- History Feed -->
+      <div id="history-records-list" class="mt-5 space-y-3 max-h-[540px] overflow-y-auto pr-1">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: ADMIN PASSWORD DIALOG BOX (FOR PUBLISHING BOOKMARKS)         -->
+  <!-- Clicking outside closes immediately without publishing                -->
+  <!-- ===================================================================== -->
+  <div id="modal-admin-publish" class="modal-overlay fixed inset-0 z-40 hidden flex items-center justify-center p-4">
+    <div id="modal-admin-publish-card" class="rainbow-border w-full max-w-md p-6 sm:p-7 relative">
+      <div class="text-center mb-4">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-teal-400/20 border border-teal-400/50 flex items-center justify-center text-2xl mb-3">
+          🔐
+        </div>
+        <h3 class="font-arcade text-lg sm:text-xl font-black text-teal-300 uppercase">
+          ARE YOU AN ADMIN? PASSWORD PLEASE...
+        </h3>
+        <p class="text-xs text-cyan-100/80 mt-1">
+          Only the authorized Admin can permanently publish to the 1,000 Game Bookmark Vault. Password is hidden with ellipsis dots.
+        </p>
+      </div>
+
+      <div id="publish-preview-box" class="mb-4 p-3 rounded-xl bg-slate-950/90 border border-cyan-400/30 text-xs">
+        <div class="text-cyan-300 font-bold truncate" id="modal-pub-title">Game Title</div>
+        <div class="text-slate-400 truncate mt-0.5" id="modal-pub-url">https://...</div>
+      </div>
+
+      <form id="form-admin-publish-verify" class="space-y-4">
+        <div>
+          <label for="admin-publish-password" class="block text-xs font-bold uppercase tracking-wider text-teal-300 mb-1.5">
+            ADMIN PASSWORD (HIDDEN ELLIPSIS ONLY)
+          </label>
+          <input
+            id="admin-publish-password"
+            type="password"
+            autocomplete="off"
+            required
+            placeholder="••••••••"
+            class="secret-password-input w-full px-4 py-3.5 rounded-xl bg-slate-950 border border-teal-400/50 focus:border-teal-300 focus:outline-none text-teal-300 text-center text-lg"
+          />
+        </div>
+
+        <div id="admin-publish-error" class="hidden p-3 rounded-xl bg-rose-500/20 border border-rose-500/50 text-rose-200 text-xs font-bold text-center">
+          ACCESS DENIED! Invalid Admin Password.
+        </div>
+
+        <div class="flex gap-3">
+          <button type="button" id="btn-cancel-admin-publish" class="w-1/3 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition">
+            CANCEL
+          </button>
+          <button type="submit" class="w-2/3 py-3 rounded-xl ocean-btn font-arcade text-xs uppercase tracking-wider">
+            VERIFY &amp; PUBLISH
+          </button>
+        </div>
+      </form>
+      <p class="text-[11px] text-center text-slate-400 mt-3">
+        Click outside this dialog box to close immediately.
+      </p>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: 1 PESO = 1 GAME PAYMENT & PLAYER UNLOCK DIALOG BOX           -->
+  <!-- Clicking outside closes immediately                                   -->
+  <!-- ===================================================================== -->
+  <div id="modal-payment-unlock" class="modal-overlay fixed inset-0 z-40 hidden flex items-center justify-center p-4">
+    <div id="modal-payment-unlock-card" class="rainbow-border w-full max-w-md p-6 sm:p-7 relative">
+      <div class="text-center mb-4">
+        <span class="px-3 py-1 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-300 text-[11px] font-extrabold uppercase tracking-wider">
+          1 PESO = 1 GAME AT A TIME
+        </span>
+        <h3 class="font-arcade text-lg sm:text-xl font-black text-white mt-2">
+          PAY ₱1 PESO &amp; ADMIN UNLOCK
+        </h3>
+        <p class="text-xs text-cyan-100/80 mt-1">
+          Pay <strong class="text-amber-300">₱1 Peso</strong> to the Admin first. Enter your <strong class="text-teal-300">Player Name</strong> and have the Admin enter the secret unlock password.
+        </p>
+      </div>
+
+      <div class="mb-4 p-3 rounded-xl bg-slate-950/90 border border-fuchsia-400/35 text-xs">
+        <div class="text-[10px] uppercase text-fuchsia-300 font-bold">SELECTED OPERATOR PORTAL</div>
+        <div class="text-white font-bold text-sm truncate mt-0.5" id="pay-modal-game-title">Game Name</div>
+        <div class="text-cyan-300/80 truncate text-[11px]" id="pay-modal-game-url">https://...</div>
+      </div>
+
+      <form id="form-payment-unlock" class="space-y-4">
+        <div>
+          <label for="player-name-input" class="block text-xs font-bold uppercase tracking-wider text-cyan-300 mb-1.5">
+            PLAYER NAME (FOR HISTORY &amp; HIGHSCORES) *
+          </label>
+          <input
+            id="player-name-input"
+            type="text"
+            required
+            maxlength="40"
+            placeholder="Enter Player Name..."
+            class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-cyan-400/50 focus:border-teal-300 focus:outline-none text-white text-sm"
+          />
+        </div>
+
+        <div>
+          <label for="payment-admin-password" class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-1.5">
+            ADMIN UNLOCK PASSWORD (HIDDEN ELLIPSIS ONLY) *
+          </label>
+          <input
+            id="payment-admin-password"
+            type="password"
+            autocomplete="off"
+            required
+            placeholder="••••••••"
+            class="secret-password-input w-full px-4 py-3 rounded-xl bg-slate-950 border border-amber-400/50 focus:border-teal-300 focus:outline-none text-amber-300 text-center text-lg"
+          />
+        </div>
+
+        <div id="payment-unlock-error" class="hidden p-3 rounded-xl bg-rose-500/20 border border-rose-500/50 text-rose-200 text-xs font-bold text-center">
+          INVALID ADMIN PASSWORD! Pay ₱1 Peso to the Admin to unlock 1 game.
+        </div>
+
+        <div class="flex gap-3">
+          <button type="button" id="btn-cancel-payment" class="w-1/3 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition">
+            CANCEL
+          </button>
+          <button type="submit" class="w-2/3 py-3 rounded-xl viral-btn font-arcade text-xs uppercase tracking-wider">
+            ₱1 PAID — UNLOCK &amp; PLAY
+          </button>
+        </div>
+      </form>
+      <p class="text-[11px] text-center text-slate-400 mt-3">
+        Click outside this dialog box to cancel.
+      </p>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: ACTIVE 3D VR GAME PORTAL FRAME & AI HARDWARE TELEMETRY       -->
+  <!-- Clicking outside the portal container immediately terminates the game -->
+  <!-- and auto-saves the session to permanent Realtime Stamp History        -->
+  <!-- ===================================================================== -->
+  <div id="modal-active-portal" class="modal-overlay fixed inset-0 z-50 hidden flex items-center justify-center p-2 sm:p-5">
+    <div id="active-portal-container" class="rainbow-border w-full max-w-6xl h-[92vh] flex flex-col overflow-hidden relative">
+
+      <!-- Portal Top Telemetry Header -->
+      <div class="p-3 sm:px-5 bg-slate-950/95 border-b border-teal-400/30 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-[11px] font-extrabold shrink-0">
+            ₱1 CREDIT ACTIVE
+          </span>
+          <div class="min-w-0">
+            <div id="portal-active-title" class="font-arcade text-sm sm:text-base font-black text-white truncate">
+              GAME PORTAL
+            </div>
+            <div class="text-[11px] text-cyan-300 truncate">
+              Player: <strong id="portal-active-player" class="text-teal-300">Player</strong> • URL: <span id="portal-active-url">https://...</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live AI Hardware Telemetry Controls (Levels 1-100, Score, Status) -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="px-3 py-1.5 rounded-xl bg-slate-900 border border-teal-400/40 text-xs">
+            <span class="text-slate-400">LEVEL:</span>
+            <strong id="telemetry-level-display" class="text-teal-300 font-arcade">1 / 100</strong>
+          </div>
+          <div class="px-3 py-1.5 rounded-xl bg-slate-900 border border-amber-400/40 text-xs">
+            <span class="text-slate-400">HIGHSCORE:</span>
+            <strong id="telemetry-score-display" class="text-amber-300 font-arcade">0</strong>
+          </div>
+          <button id="btn-switch-builtin-sim" type="button" class="px-3 py-1.5 rounded-xl bg-fuchsia-500/20 hover:bg-fuchsia-500/30 border border-fuchsia-400/40 text-fuchsia-200 text-xs font-bold transition">
+            🔄 Toggle VR Arcade Sim / Web Link
+          </button>
+          <button id="btn-exit-portal-save" type="button" class="px-3 py-1.5 rounded-xl bg-rose-500/25 hover:bg-rose-500/40 border border-rose-400/50 text-rose-200 text-xs font-bold transition">
+            ✖ Save &amp; Exit
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Game Viewport (Embedded Link Iframe + Interactive 3D VR Arcade Simulator) -->
+      <div class="relative flex-1 bg-slate-950 overflow-hidden">
+        <!-- External Game Link Iframe -->
+        <iframe
+          id="game-portal-iframe"
+          src="about:blank"
+          title="Embedded Game Portal"
+          class="w-full h-full border-0 bg-slate-950"
+          allow="fullscreen; gamepad; accelerometer; gyroscope"
+        ></iframe>
+
+        <!-- Interactive Built-in VR Arcade Mini-Game Overlay (For testing Levels 1-100 & Highscores or if an external link blocks iframes) -->
+        <div id="builtin-arcade-sim" class="hidden absolute inset-0 bg-slate-950/95 flex flex-col items-center justify-center p-4">
+          <div class="text-center max-w-lg mb-3">
+            <span class="px-3 py-1 rounded-full bg-teal-400/20 text-teal-300 text-[11px] font-bold">
+              AI HARDWARE INTERACTIVE SIMULATOR (LEVELS 1–100)
+            </span>
+            <h4 class="font-arcade text-lg sm:text-xl font-black text-white mt-1">
+              NEON OCEAN ORB COLLECTOR
+            </h4>
+            <p class="text-xs text-cyan-200/80">
+              Click/Tap the glowing orbs to rack up Highscores and advance through Levels 1 to 100!
+            </p>
+          </div>
+          <div id="sim-arena" class="relative w-full max-w-2xl h-64 sm:h-72 rounded-2xl bg-slate-900/90 border-2 border-teal-400/40 overflow-hidden cursor-crosshair select-none">
+            <button id="sim-target-orb" type="button" class="absolute w-14 h-14 rounded-full viral-btn flex items-center justify-center text-xl shadow-lg transition-all duration-150" style="top: 40%; left: 45%;">
+              💎
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom AI Hardware Brain Telemetry Bar (Log Level 1-100, Resume, Game Over, Complete) -->
+      <div class="p-3 sm:px-5 bg-slate-950/95 border-t border-cyan-400/30 flex flex-col md:flex-row items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="font-bold text-teal-300">HARDWARE LEVEL SYNC (1–100):</span>
+          <input id="telemetry-level-slider" type="range" min="1" max="100" value="1" class="accent-teal-400 w-28 sm:w-36 cursor-pointer" />
+          <button id="btn-add-score" type="button" class="px-2.5 py-1 rounded-lg bg-amber-400/20 border border-amber-400/40 text-amber-300 font-bold hover:bg-amber-400/30 transition">
+            +1,250 Score
+          </button>
+          <a id="portal-external-tab-link" href="#" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 font-bold hover:bg-cyan-500/30 transition">
+            ↗ Open Link in New Tab
+          </a>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-status-resume" type="button" class="px-3.5 py-2 rounded-xl bg-cyan-500/25 hover:bg-cyan-500/40 border border-cyan-400/50 text-cyan-200 text-xs font-extrabold transition">
+            ⏸ LOG RESUME
+          </button>
+          <button id="btn-status-gameover" type="button" class="px-3.5 py-2 rounded-xl bg-rose-500/25 hover:bg-rose-500/40 border border-rose-400/50 text-rose-200 text-xs font-extrabold transition">
+            💀 LOG GAME OVER
+          </button>
+          <button id="btn-status-complete" type="button" class="px-3.5 py-2 rounded-xl ocean-btn text-xs font-extrabold transition">
+            🏆 LOG COMPLETE (LVL 1–100)
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 4: CAPACITY EXCEEDED ALERT ("YOU ARE EXCEEDED" AT 1,001)        -->
+  <!-- ===================================================================== -->
+  <div id="modal-exceeded" class="modal-overlay fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div id="modal-exceeded-card" class="rainbow-border w-full max-w-md p-6 text-center">
+      <div class="text-4xl mb-2">🚫</div>
+      <h3 class="font-arcade text-2xl font-black text-rose-400 uppercase tracking-wider">
+        YOU ARE EXCEEDED
+      </h3>
+      <p class="text-sm text-cyan-100 mt-2">
+        Your Bookmark Link Vault has reached its strict maximum capacity of <strong class="text-teal-300">1,000 / 1,000</strong> games. Game #1,001 cannot be published or displayed.
+      </p>
+      <button id="btn-close-exceeded" type="button" class="mt-5 w-full py-3 rounded-xl ocean-btn font-arcade text-xs uppercase">
+        UNDERSTOOD (1,000 / 1,000 FULL)
+      </button>
+    </div>
+  </div>
+
+  <!-- Floating Toast Notification -->
+  <div id="toast-banner" class="fixed bottom-4 right-4 z-50 hidden max-w-sm rainbow-border px-4 py-3 text-xs font-bold text-white shadow-2xl pointer-events-none">
+    <div class="flex items-center gap-2.5">
+      <span id="toast-icon" class="text-lg">✨</span>
+      <span id="toast-message">Notification</span>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * BOOKMARK LINK 1,000 GAME PAYMENT PORTAL — CORE ENGINE
+     * Includes:
+     * 1. Permanent localStorage Vault (Max 1,000 games, strict 'codegeas' password)
+     * 2. Playlist Game Settings -> Viral Load -> Operators Flow
+     * 3. 1 Peso = 1 Game at a Time Payment Gate
+     * 4. Click-Outside Dismissal & Automatic AI Hardware Telemetry History
+     * 5. Three.js 3D VR Background Environment with Camera Drag Controls
+     * 6. Web Audio API Procedural Synth Music & Arcade Sound Effects
+     * 7. Web Speech API Multi-Voice AI Assistant (Male, Female, Asian Voices)
+     * 8. Lusis (Sparkler) Cursor Trail & Fireworks Particle Engine
+     * ============================================================================
+     */
+
+    (function () {
+      'use strict';
+
+      // --- CONSTANTS & STORAGE KEYS ---
+      const ADMIN_SECRET = 'codegeas';
+      const MAX_BOOKMARKS = 1000;
+      const STORAGE_GAMES_KEY = 'bm1000_permanent_games_v1';
+      const STORAGE_HISTORY_KEY = 'bm1000_realtime_history_v1';
+
+      // --- APPLICATION STATE ---
+      let savedGames = [];
+      let sessionHistory = [];
+      let pendingPublishItem = null;
+      let pendingSeedBatch = false;
+      let selectedGameForPayment = null;
+
+      // Active Game Session State
+      let activeSession = null;
+      let scoreTickerInterval = null;
+      let showingBuiltinSim = false;
+
+      // Audio & AI Voice State
+      let audioCtx = null;
+      let synthEnabled = true;
+      let bgmInterval = null;
+      let bgmStep = 0;
+      let voiceModeIndex = 0; // 0: AUTO MIX (Male/Female/Asian), 1: FEMALE, 2: MALE, 3: ASIAN, 4: MUTED
+      const VOICE_MODES = ['AUTO MIX', 'FEMALE AI', 'MALE AI', 'ASIAN AI', 'VOICE OFF'];
+      let availableVoices = [];
+      let voiceRotationCounter = 0;
+
+      // --- INITIALIZATION ON WINDOW LOAD ---
+      window.addEventListener('load', () => {
+        loadPermanentData();
+        initThreeVRScene();
+        initSparklerAndFireworks();
+        initSpeechVoices();
+        bindUIEvents();
+        renderAllViews();
+        startLiveClock();
+
+        // Subtle welcome greeting on first interaction
+        const unlockAudioOnce = () => {
+          ensureAudioContext();
+          startBackgroundSynth();
+          speakAI(
+            'Welcome to Bookmark Link 1,000 Game Payment Portal. 3D VR environment active. Pay 1 Peso per game to play.',
+            'auto'
+          );
+          window.removeEventListener('pointerdown', unlockAudioOnce);
+        };
+        window.addEventListener('pointerdown', unlockAudioOnce, { once: true });
+      });
+
+      // =========================================================================
+      // 1. PERMANENT LOCAL STORAGE ENGINE (OFFLINE & REFRESH PERSISTENT)
+      // =========================================================================
+      function loadPermanentData() {
+        try {
+          const rawGames = localStorage.getItem(STORAGE_GAMES_KEY);
+          savedGames = rawGames ? JSON.parse(rawGames) : [];
+          if (!Array.isArray(savedGames)) savedGames = [];
+          // Enforce hard cap of 1,000
+          if (savedGames.length > MAX_BOOKMARKS) {
+            savedGames = savedGames.slice(0, MAX_BOOKMARKS);
+          }
+        } catch (err) {
+          console.error('Failed to load saved games:', err);
+          savedGames = [];
+        }
+
+        try {
+          const rawHistory = localStorage.getItem(STORAGE_HISTORY_KEY);
+          sessionHistory = rawHistory ? JSON.parse(rawHistory) : [];
+          if (!Array.isArray(sessionHistory)) sessionHistory = [];
+        } catch (err) {
+          console.error('Failed to load session history:', err);
+          sessionHistory = [];
+        }
+      }
+
+      function persistGames() {
+        try {
+          localStorage.setItem(STORAGE_GAMES_KEY, JSON.stringify(savedGames));
+        } catch (err) {
+          console.error('Storage quota warning:', err);
+        }
+      }
+
+      function persistHistory() {
+        try {
+          localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(sessionHistory));
+        } catch (err) {
+          console.error('History storage warning:', err);
+        }
+      }
+
+      function formatExactNumber(num) {
+        return Number(num).toLocaleString('en-US');
+      }
+
+      function getCurrentRealtimeStamp() {
+        const now = new Date();
+        return now.toLocaleString('en-US', {
+          year: 'numeric',
+          month: 'short',
+          day: '2-digit',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: true
+        });
+      }
+
+      // =========================================================================
+      // 2. WEB AUDIO API — PROCEDURAL SOUND EFFECTS & SYNTH BACKGROUND MUSIC
+      // =========================================================================
+      function ensureAudioContext() {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) {
+            audioCtx = new AudioContextClass();
+          }
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+      }
+
+      function playSoundEffect(type) {
+        if (!synthEnabled) return;
+        ensureAudioContext();
+        if (!audioCtx) return;
+
+        const now = audioCtx.currentTime;
+
+        if (type === 'click') {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(680, now);
+          osc.frequency.exponentialRampToValueAtTime(1120, now + 0.08);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.09);
+        } else if (type === 'success' || type === 'publish') {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.07);
+            gain.gain.setValueAtTime(0.11, now + idx * 0.07);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.07 + 0.25);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.07);
+            osc.stop(now + idx * 0.07 + 0.26);
+          });
+        } else if (type === 'coin') {
+          // 1 Peso Coin Chime
+          [987.77, 1318.51].forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+            gain.gain.setValueAtTime(0.14, now + idx * 0.09);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.35);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.09);
+            osc.stop(now + idx * 0.09 + 0.36);
+          });
+        } else if (type === 'error') {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(190, now);
+          osc.frequency.linearRampToValueAtTime(110, now + 0.35);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.37);
+        } else if (type === 'firework') {
+          // Filtered white noise burst
+          const bufferSize = audioCtx.sampleRate * 0.35;
+          const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.28));
+          }
+          const noise = audioCtx.createBufferSource();
+          noise.buffer = buffer;
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(1400, now);
+          const gain = audioCtx.createGain();
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(audioCtx.destination);
+          noise.start(now);
+        }
+      }
+
+      function startBackgroundSynth() {
+        if (bgmInterval) clearInterval(bgmInterval);
+        // Ambient futuristic VR ocean arpeggio
+        const scale = [261.63, 311.13, 392.0, 466.16, 523.25, 392.0, 311.13, 233.08];
+        bgmInterval = setInterval(() => {
+          if (!synthEnabled || !audioCtx || audioCtx.state !== 'running') return;
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(scale[bgmStep % scale.length], now);
+          gain.gain.setValueAtTime(0.022, now);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.42);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.44);
+          bgmStep++;
+        }, 480);
+      }
+
+      // =========================================================================
+      // 3. WEB SPEECH API — MULTI-PERSONA AI VOICES (MALE, FEMALE, ASIAN)
+      // =========================================================================
+      function initSpeechVoices() {
+        if (!('speechSynthesis' in window)) return;
+        const load = () => {
+          availableVoices = window.speechSynthesis.getVoices();
+        };
+        load();
+        window.speechSynthesis.onvoiceschanged = load;
+      }
+
+      function speakAI(text, requestedPersona = 'auto') {
+        updateAIBrainBanner(text);
+        if (!('speechSynthesis' in window)) return;
+        const currentMode = VOICE_MODES[voiceModeIndex];
+        if (currentMode === 'VOICE OFF') return;
+
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+
+          let targetType = requestedPersona;
+          if (currentMode === 'FEMALE AI') targetType = 'female';
+          else if (currentMode === 'MALE AI') targetType = 'male';
+          else if (currentMode === 'ASIAN AI') targetType = 'asian';
+          else if (targetType === 'auto') {
+            const cycle = ['female', 'male', 'asian'];
+            targetType = cycle[voiceRotationCounter % cycle.length];
+            voiceRotationCounter++;
+          }
+
+          if (availableVoices.length > 0) {
+            let chosen = null;
+            if (targetType === 'asian') {
+              chosen = availableVoices.find(v =>
+                /fil|tl-|ja-|ko-|zh-|hi-|en-SG|en-IN|en-PH|Asian|Nanami|Ting|Mei|Sora/i.test(v.lang + ' ' + v.name)
+              );
+              utter.pitch = 1.12;
+              utter.rate = 1.02;
+            } else if (targetType === 'female') {
+              chosen = availableVoices.find(v =>
+                /female|zira|samantha|victoria|karen|moira|aria|jenny|google us english/i.test(v.name)
+              );
+              utter.pitch = 1.2;
+              utter.rate = 1.03;
+            } else {
+              chosen = availableVoices.find(v =>
+                /male|david|mark|alex|daniel|fred|guy|christopher/i.test(v.name)
+              );
+              utter.pitch = 0.88;
+              utter.rate = 1.0;
+            }
+            if (chosen) utter.voice = chosen;
+          }
+
+          utter.volume = 0.95;
+          window.speechSynthesis.speak(utter);
+        } catch (err) {
+          console.warn('Speech synthesis skipped:', err);
+        }
+      }
+
+      function updateAIBrainBanner(message) {
+        const el = document.getElementById('ai-brain-status');
+        if (el) el.textContent = message;
+      }
+
+      // =========================================================================
+      // 4. THREE.JS 3D VR INTERACTIVE OCEAN CYBER ENVIRONMENT
+      // =========================================================================
+      function initThreeVRScene() {
+        const canvas = document.getElementById('vr-canvas');
+        if (!canvas || typeof THREE === 'undefined') return;
+
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x021018, 0.032);
+
+        const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.1, 200);
+        camera.position.set(0, 4.5, 16);
+
+        // Ambient & Neon Ocean Point Lights
+        const ambientLight = new THREE.AmbientLight(0x00f5d4, 0.55);
+        scene.add(ambientLight);
+
+        const oceanLight = new THREE.PointLight(0x00f5d4, 2.2, 60);
+        oceanLight.position.set(8, 10, 8);
+        scene.add(oceanLight);
+
+        const rainbowLight = new THREE.PointLight(0xf15bb5, 2.0, 60);
+        rainbowLight.position.set(-10, 8, -6);
+        scene.add(rainbowLight);
+
+        // VR Cyber Grid Floor
+        const gridHelper = new THREE.GridHelper(90, 45, 0x00f5d4, 0x005f73);
+        gridHelper.position.y = -3.5;
+        scene.add(gridHelper);
+
+        // Floating 3D VR Torus Portal Rings
+        const rings = [];
+        const ringColors = [0x00f5d4, 0x00bbf9, 0x9b5de5, 0xf15bb5, 0xfee440];
+        for (let i = 0; i < 5; i++) {
+          const geo = new THREE.TorusGeometry(4.2 + i * 1.45, 0.06, 16, 80);
+          const mat = new THREE.MeshStandardMaterial({
+            color: ringColors[i % ringColors.length],
+            emissive: ringColors[i % ringColors.length],
+            emissiveIntensity: 0.55,
+            roughness: 0.2,
+            metalness: 0.8
+          });
+          const ring = new THREE.Mesh(geo, mat);
+          ring.position.set(0, 1.5, -8 - i * 3.5);
+          scene.add(ring);
+          rings.push(ring);
+        }
+
+        // Floating Holographic Polyhedra (VR Game Nodes)
+        const nodes = [];
+        const nodeGeo = new THREE.OctahedronGeometry(0.55, 0);
+        for (let i = 0; i < 28; i++) {
+          const mat = new THREE.MeshStandardMaterial({
+            color: ringColors[i % ringColors.length],
+            emissive: ringColors[i % ringColors.length],
+            emissiveIntensity: 0.5,
+            wireframe: i % 2 === 0
+          });
+          const mesh = new THREE.Mesh(nodeGeo, mat);
+          mesh.position.set(
+            (Math.random() - 0.5) * 34,
+            (Math.random() - 0.2) * 16,
+            (Math.random() - 0.5) * 34
+          );
+          mesh.userData = {
+            speedY: 0.005 + Math.random() * 0.01,
+            baseY: mesh.position.y,
+            phase: Math.random() * Math.PI * 2
+          };
+          scene.add(mesh);
+          nodes.push(mesh);
+        }
+
+        // Interactive Mouse / Touch Camera Rotation
+        let isDragging = false;
+        let prevX = 0;
+        let prevY = 0;
+        let targetYaw = 0;
+        let targetPitch = 0.15;
+
+        canvas.addEventListener('mousedown', (e) => {
+          isDragging = true;
+          prevX = e.clientX;
+          prevY = e.clientY;
+        });
+
+        window.addEventListener('mouseup', () => {
+          isDragging = false;
+        });
+
+        window.addEventListener('mousemove', (e) => {
+          if (!isDragging) return;
+          const dx = e.clientX - prevX;
+          const dy = e.clientY - prevY;
+          prevX = e.clientX;
+          prevY = e.clientY;
+          targetYaw -= dx * 0.004;
+          targetPitch = Math.max(-0.35, Math.min(0.65, targetPitch + dy * 0.003));
+        });
+
+        canvas.addEventListener('touchstart', (e) => {
+          if (e.touches.length === 1) {
+            isDragging = true;
+            prevX = e.touches[0].clientX;
+            prevY = e.touches[0].clientY;
+          }
+        }, { passive: true });
+
+        window.addEventListener('touchend', () => {
+          isDragging = false;
+        });
+
+        window.addEventListener('touchmove', (e) => {
+          if (!isDragging || e.touches.length !== 1) return;
+          const dx = e.touches[0].clientX - prevX;
+          const dy = e.touches[0].clientY - prevY;
+          prevX = e.touches[0].clientX;
+          prevY = e.touches[0].clientY;
+          targetYaw -= dx * 0.004;
+          targetPitch = Math.max(-0.35, Math.min(0.65, targetPitch + dy * 0.003));
+        }, { passive: true });
+
+        window.addEventListener('resize', () => {
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        let clockTime = 0;
+        function animateVR() {
+          requestAnimationFrame(animateVR);
+          clockTime += 0.015;
+
+          // Smooth camera orbit
+          const radius = 17;
+          const autoYaw = targetYaw + Math.sin(clockTime * 0.18) * 0.18;
+          camera.position.x = Math.sin(autoYaw) * radius;
+          camera.position.z = Math.cos(autoYaw) * radius;
+          camera.position.y = 3.5 + targetPitch * 10;
+          camera.lookAt(0, 1, -4);
+
+          rings.forEach((ring, i) => {
+            ring.rotation.z = clockTime * (0.25 + i * 0.08) * (i % 2 === 0 ? 1 : -1);
+            ring.rotation.x = Math.sin(clockTime * 0.5 + i) * 0.18;
+          });
+
+          nodes.forEach((node) => {
+            node.rotation.x += 0.012;
+            node.rotation.y += 0.016;
+            node.position.y = node.userData.baseY + Math.sin(clockTime * 1.4 + node.userData.phase) * 0.7;
+          });
+
+          renderer.render(scene, camera);
+        }
+
+        animateVR();
+      }
+
+      // =========================================================================
+      // 5. SPARKLER (LUSIS) CURSOR TRAIL & FIREWORKS BURST ENGINE
+      // =========================================================================
+      let triggerFireworksBurst = () => {};
+
+      function initSparklerAndFireworks() {
+        const canvas = document.getElementById('fx-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+
+        function resizeFX() {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+        }
+        resizeFX();
+        window.addEventListener('resize', resizeFX);
+
+        const particles = [];
+        const colors = ['#00f5d4', '#00bbf9', '#fee440', '#f15bb5', '#9b5de5', '#ffffff'];
+
+        function spawnSparkler(x, y, count = 4) {
+          for (let i = 0; i < count; i++) {
+            const angle = Math.random() * Math.PI * 2;
+            const speed = 0.8 + Math.random() * 3.2;
+            particles.push({
+              x,
+              y,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed - 0.5,
+              life: 1,
+              decay: 0.025 + Math.random() * 0.025,
+              size: 1.5 + Math.random() * 2.5,
+              color: colors[Math.floor(Math.random() * colors.length)],
+              sparkler: true
+            });
+          }
+        }
+
+        triggerFireworksBurst = function (x, y) {
+          const cx = x ?? window.innerWidth * (0.25 + Math.random() * 0.5);
+          const cy = y ?? window.innerHeight * (0.2 + Math.random() * 0.4);
+          playSoundEffect('firework');
+          for (let i = 0; i < 65; i++) {
+            const angle = (Math.PI * 2 * i) / 65 + (Math.random() - 0.5) * 0.15;
+            const speed = 2 + Math.random() * 6.5;
+            particles.push({
+              x: cx,
+              y: cy,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed,
+              life: 1,
+              decay: 0.014 + Math.random() * 0.014,
+              size: 2.2 + Math.random() * 3,
+              color: colors[Math.floor(Math.random() * colors.length)],
+              sparkler: false
+            });
+          }
+        };
+
+        window.addEventListener('pointermove', (e) => {
+          spawnSparkler(e.clientX, e.clientY, 3);
+        });
+
+        window.addEventListener('pointerdown', (e) => {
+          spawnSparkler(e.clientX, e.clientY, 14);
+        });
+
+        function renderFX() {
+          requestAnimationFrame(renderFX);
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+          for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += p.sparkler ? 0.06 : 0.09; // Gravity
+            p.vx *= 0.98;
+            p.life -= p.decay;
+
+            if (p.life <= 0) {
+              particles.splice(i, 1);
+              continue;
+            }
+
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.life);
+            ctx.fillStyle = p.color;
+            ctx.shadowBlur = 10;
+            ctx.shadowColor = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+
+        renderFX();
+      }
+
+      // =========================================================================
+      // 6. UI NAVIGATION, TOASTS, AND RENDERING
+      // =========================================================================
+      function showToast(message, icon = '✨') {
+        const banner = document.getElementById('toast-banner');
+        const msgEl = document.getElementById('toast-message');
+        const iconEl = document.getElementById('toast-icon');
+        if (!banner || !msgEl || !iconEl) return;
+        msgEl.textContent = message;
+        iconEl.textContent = icon;
+        banner.classList.remove('hidden');
+        clearTimeout(banner._hideTimer);
+        banner._hideTimer = setTimeout(() => {
+          banner.classList.add('hidden');
+        }, 4200);
+      }
+
+      function switchSection(sectionName) {
+        playSoundEffect('click');
+        const sections = {
+          publish: document.getElementById('section-publish'),
+          playlist: document.getElementById('section-playlist'),
+          operators: document.getElementById('section-operators'),
+          history: document.getElementById('section-history')
+        };
+
+        const navBtns = {
+          publish: document.getElementById('nav-publish'),
+          playlist: document.getElementById('nav-playlist'),
+          operators: document.getElementById('nav-operators'),
+          history: document.getElementById('nav-history')
+        };
+
+        Object.keys(sections).forEach((key) => {
+          if (sections[key]) {
+            sections[key].classList.toggle('hidden', key !== sectionName);
+          }
+          if (navBtns[key]) {
+            if (key === sectionName) {
+              navBtns[key].className =
+                'nav-tab-btn p-3.5 rounded-2xl bg-teal-400 text-slate-950 font-arcade font-extrabold text-xs sm:text-sm tracking-wide shadow-lg transition flex items-center justify-center gap-2';
+            } else {
+              navBtns[key].className =
+                'nav-tab-btn p-3.5 rounded-2xl bg-slate-900/90 border border-teal-400/40 text-teal-200 hover:bg-slate-800 font-arcade font-extrabold text-xs sm:text-sm tracking-wide transition flex items-center justify-center gap-2';
+            }
+          }
+        });
+
+        renderAllViews();
+      }
+
+      function renderAllViews() {
+        updateCapacityCounters();
+        renderPublishedQuickList();
+        renderPlaylistSettings();
+        renderOperatorsPortal();
+        renderRealtimeHistory();
+      }
+
+      function updateCapacityCounters() {
+        const count = savedGames.length;
+        const formattedCount = formatExactNumber(count);
+        const formattedMax = formatExactNumber(MAX_BOOKMARKS);
+        const remaining = MAX_BOOKMARKS - count;
+
+        const mainCounter = document.getElementById('bookmark-counter-display');
+        if (mainCounter) {
+          mainCounter.textContent = `${formattedCount} / ${formattedMax}`;
+          mainCounter.classList.toggle('text-rose-400', count >= MAX_BOOKMARKS);
+          mainCounter.classList.toggle('text-white', count < MAX_BOOKMARKS);
+        }
+
+        const pill = document.getElementById('capacity-pill');
+        if (pill) {
+          pill.textContent =
+            count >= MAX_BOOKMARKS
+              ? 'CAPACITY FULL: 1,000 / 1,000'
+              : `SLOTS AVAILABLE: ${formatExactNumber(remaining)}`;
+        }
+
+        const recentLabel = document.getElementById('recent-count-label');
+        if (recentLabel) recentLabel.textContent = formattedCount;
+
+        const playlistExact = document.getElementById('playlist-exact-count');
+        if (playlistExact) playlistExact.textContent = `${formattedCount} / ${formattedMax}`;
+      }
+
+      function renderPublishedQuickList() {
+        const container = document.getElementById('published-quick-list');
+        if (!container) return;
+
+        if (savedGames.length === 0) {
+          container.innerHTML = `
+            <div class="col-span-full p-6 rounded-2xl bg-slate-950/75 border border-dashed border-teal-400/35 text-center text-xs text-cyan-200/75">
+              No games published yet (0 / 1,000). Insert any Game Title &amp; URL above or click <strong>+ Add 5 Demo Arcade Links</strong> to get started!
+            </div>
+          `;
+          return;
+        }
+
+        // Show newest first
+        const reversed = [...savedGames].reverse();
+        container.innerHTML = reversed
+          .map((game) => {
+            return `
+              <div class="p-3.5 rounded-xl bg-slate-950/85 border border-teal-400/35 hover:border-teal-300 transition flex flex-col justify-between gap-2">
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2 py-0.5 rounded bg-teal-400/20 text-teal-300 font-arcade text-[10px] font-bold">
+                      #${formatExactNumber(game.slotNumber)}
+                    </span>
+                    <span class="text-[10px] text-emerald-300 font-bold">● SAVED</span>
+                  </div>
+                  <div class="font-bold text-sm text-white truncate mt-1.5" title="${escapeHTML(game.title)}">
+                    ${escapeHTML(game.title)}
+                  </div>
+                  <div class="text-[11px] text-cyan-300/75 truncate" title="${escapeHTML(game.url)}">
+                    ${escapeHTML(game.url)}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  data-open-playlist-id="${game.id}"
+                  class="w-full py-2 px-3 rounded-lg bg-teal-400/15 hover:bg-teal-400/30 border border-teal-400/40 text-teal-200 text-xs font-bold transition text-center"
+                >
+                  Open in Playlist Game Settings →
+                </button>
+              </div>
+            `;
+          })
+          .join('');
+
+        container.querySelectorAll('[data-open-playlist-id]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            switchSection('playlist');
+            speakAI('Opened Playlist Game Settings. Click Viral Load to access Operators.', 'auto');
+          });
+        });
+      }
+
+      function renderPlaylistSettings() {
+        const grid = document.getElementById('playlist-settings-grid');
+        if (!grid) return;
+
+        const query = (document.getElementById('playlist-search-input')?.value || '').trim().toLowerCase();
+        const filtered = savedGames.filter(
+          (g) =>
+            g.title.toLowerCase().includes(query) ||
+            g.url.toLowerCase().includes(query) ||
+            String(g.slotNumber).includes(query)
+        );
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `
+            <div class="col-span-full p-8 rounded-2xl bg-slate-950/80 border border-dashed border-cyan-400/35 text-center text-xs sm:text-sm text-cyan-200/80">
+              No games match your playlist filter. Publish a game first, then click <strong>VIRAL LOAD</strong>!
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = filtered
+          .map((game) => {
+            return `
+              <div class="p-4 rounded-2xl bg-slate-950/90 border border-cyan-400/35 hover:border-teal-300 transition flex flex-col justify-between gap-3">
+                <div>
+                  <div class="flex items-center justify-between">
+                    <span class="px-2.5 py-0.5 rounded-md bg-cyan-500/20 text-cyan-300 font-arcade text-xs font-bold">
+                      BOOKMARK #${formatExactNumber(game.slotNumber)} / 1,000
+                    </span>
+                    <span class="text-[10px] text-slate-400">${escapeHTML(game.publishedAt)}</span>
+                  </div>
+                  <h4 class="font-bold text-base text-white mt-2 truncate">${escapeHTML(game.title)}</h4>
+                  <p class="text-xs text-teal-300/80 truncate mt-0.5">${escapeHTML(game.url)}</p>
+                </div>
+                <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
+                  <span>Fee: <strong class="text-amber-300">₱1 Peso / Play</strong></span>
+                  <span class="text-emerald-300 font-semibold">Ready for Viral Load</span>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      function renderOperatorsPortal() {
+        const grid = document.getElementById('operators-portal-grid');
+        if (!grid) return;
+
+        const query = (document.getElementById('operators-search-input')?.value || '').trim().toLowerCase();
+        const filtered = savedGames.filter(
+          (g) =>
+            g.title.toLowerCase().includes(query) ||
+            g.url.toLowerCase().includes(query) ||
+            String(g.slotNumber).includes(query)
+        );
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `
+            <div class="col-span-full p-8 rounded-2xl bg-slate-950/80 border border-dashed border-fuchsia-400/40 text-center text-xs sm:text-sm text-fuchsia-200/80">
+              No Operator Portals loaded yet. Publish games in Section 1 and click <strong>VIRAL LOAD</strong>!
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = filtered
+          .map((game) => {
+            // Find best recorded highscore for this game from history
+            const gameLogs = sessionHistory.filter((h) => h.gameId === game.id);
+            const bestScore = gameLogs.reduce((max, item) => Math.max(max, Number(item.highScore) || 0), 0);
+            const maxLevel = gameLogs.reduce((max, item) => Math.max(max, Number(item.level) || 1), 0);
+
+            return `
+              <div class="p-4 rounded-2xl bg-slate-950/90 border border-fuchsia-400/40 hover:border-teal-300 transition flex flex-col justify-between gap-3 shadow-lg">
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-fuchsia-500/20 text-fuchsia-300 font-arcade text-[11px] font-bold">
+                      OPERATOR #${formatExactNumber(game.slotNumber)}
+                    </span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[11px] font-extrabold">
+                      ₱1 PESO / PLAY
+                    </span>
+                  </div>
+                  <h4 class="font-arcade text-base font-black text-white mt-2.5 truncate" title="${escapeHTML(game.title)}">
+                    ${escapeHTML(game.title)}
+                  </h4>
+                  <p class="text-xs text-cyan-300/80 truncate mt-1" title="${escapeHTML(game.url)}">
+                    🔗 ${escapeHTML(game.url)}
+                  </p>
+                  <div class="mt-3 grid grid-cols-2 gap-2 text-[11px]">
+                    <div class="p-2 rounded-lg bg-slate-900 border border-slate-800">
+                      <span class="text-slate-400 block">TOP HIGHSCORE</span>
+                      <strong class="text-amber-300 font-arcade">${formatExactNumber(bestScore)}</strong>
+                    </div>
+                    <div class="p-2 rounded-lg bg-slate-900 border border-slate-800">
+                      <span class="text-slate-400 block">MAX LEVEL</span>
+                      <strong class="text-teal-300 font-arcade">${maxLevel > 0 ? `LVL ${maxLevel}` : 'LVL 1'}</strong>
+                    </div>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  data-play-game-id="${game.id}"
+                  class="w-full py-3 px-4 rounded-xl ocean-btn font-arcade text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <span>▶</span>
+                  <span>PLAY (PAY ₱1 PESO)</span>
+                </button>
+              </div>
+            `;
+          })
+          .join('');
+
+        grid.querySelectorAll('[data-play-game-id]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const gameId = btn.getAttribute('data-play-game-id');
+            const targetGame = savedGames.find((g) => g.id === gameId);
+            if (targetGame) {
+              openPaymentUnlockModal(targetGame);
+            }
+          });
+        });
+      }
+
+      function renderRealtimeHistory() {
+        const list = document.getElementById('history-records-list');
+        const totalSessionsEl = document.getElementById('history-total-sessions');
+        const totalPesosEl = document.getElementById('history-total-pesos');
+
+        if (totalSessionsEl) totalSessionsEl.textContent = formatExactNumber(sessionHistory.length);
+        if (totalPesosEl) totalPesosEl.textContent = `₱${formatExactNumber(sessionHistory.length)}`;
+
+        if (!list) return;
+
+        if (sessionHistory.length === 0) {
+          list.innerHTML = `
+            <div class="p-8 rounded-2xl bg-slate-950/80 border border-dashed border-amber-400/35 text-center text-xs sm:text-sm text-amber-200/80">
+              No gameplay sessions logged yet. Unlock a game in the <strong>Operators Portal</strong> for ₱1 Peso—every session, highscore, level (1–100), and click-outside exit is permanently recorded here!
+            </div>
+          `;
+          return;
+        }
+
+        // Newest sessions at the top
+        const newestFirst = [...sessionHistory].reverse();
+        list.innerHTML = newestFirst
+          .map((rec) => {
+            let badgeClass = 'bg-cyan-500/20 text-cyan-300 border-cyan-400/40';
+            if (rec.status.includes('COMPLETED')) {
+              badgeClass = 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40';
+            } else if (rec.status.includes('GAME OVER')) {
+              badgeClass = 'bg-rose-500/20 text-rose-300 border-rose-400/40';
+            } else if (rec.status.includes('OUTSIDE')) {
+              badgeClass = 'bg-amber-500/20 text-amber-300 border-amber-400/40';
+            }
+
+            return `
+              <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 hover:border-teal-400/40 transition">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-slate-800/80">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-md border text-[11px] font-extrabold ${badgeClass}">
+                      ${escapeHTML(rec.status)}
+                    </span>
+                    <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 text-[11px] font-bold">
+                      ₱1 PESO VERIFIED
+                    </span>
+                    <span class="text-xs font-mono text-slate-400">
+                      🕒 ${escapeHTML(rec.timestamp)}
+                    </span>
+                  </div>
+                  <div class="text-xs font-bold text-teal-300">
+                    PLAYER: <span class="text-white uppercase">${escapeHTML(rec.playerName)}</span>
+                  </div>
+                </div>
+
+                <div class="mt-2.5 grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+                  <div class="md:col-span-6 min-w-0">
+                    <div class="font-arcade text-sm font-black text-white truncate">
+                      ${escapeHTML(rec.gameTitle)}
+                    </div>
+                    <div class="text-[11px] text-cyan-300/80 truncate">
+                      🔗 ${escapeHTML(rec.gameUrl)}
+                    </div>
+                  </div>
+
+                  <div class="md:col-span-6 grid grid-cols-2 gap-2">
+                    <div class="p-2 rounded-xl bg-slate-900 border border-teal-400/30 text-center">
+                      <div class="text-[10px] text-slate-400 uppercase">LEVEL REACHED</div>
+                      <div class="font-arcade text-sm font-black text-teal-300">
+                        LEVEL ${rec.level} / 100
+                      </div>
+                    </div>
+                    <div class="p-2 rounded-xl bg-slate-900 border border-amber-400/30 text-center">
+                      <div class="text-[10px] text-slate-400 uppercase">HIGHSCORE</div>
+                      <div class="font-arcade text-sm font-black text-amber-300">
+                        ${formatExactNumber(rec.highScore)}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      // =========================================================================
+      // 7. PUBLISHING WORKFLOW (ADMIN PASSWORD 'codegeas' & 1,000 CAPACITY CAP)
+      // =========================================================================
+      function initiatePublishFlow(title, url) {
+        // Strict 1,000 Capacity Lock Check
+        if (savedGames.length >= MAX_BOOKMARKS) {
+          playSoundEffect('error');
+          document.getElementById('modal-exceeded').classList.remove('hidden');
+          speakAI('Warning! You are exceeded! Maximum 1,000 bookmarks reached. Cannot publish game 1,001.', 'female');
+          return;
+        }
+
+        pendingPublishItem = { title, url };
+        pendingSeedBatch = false;
+
+        document.getElementById('modal-pub-title').textContent = title;
+        document.getElementById('modal-pub-url').textContent = url;
+        document.getElementById('admin-publish-password').value = '';
+        document.getElementById('admin-publish-error').classList.add('hidden');
+        document.getElementById('modal-admin-publish').classList.remove('hidden');
+        setTimeout(() => document.getElementById('admin-publish-password').focus(), 60);
+
+        playSoundEffect('click');
+        speakAI('Are you an admin? Password please.', 'female');
+      }
+
+      function initiateDemoSeedFlow() {
+        if (savedGames.length >= MAX_BOOKMARKS) {
+          playSoundEffect('error');
+          document.getElementById('modal-exceeded').classList.remove('hidden');
+          speakAI('You are exceeded! 1,000 bookmarks full.', 'male');
+          return;
+        }
+
+        pendingPublishItem = null;
+        pendingSeedBatch = true;
+
+        document.getElementById('modal-pub-title').textContent = '5 Commercial Arcade Demo Links Pack';
+        document.getElementById('modal-pub-url').textContent = 'GitHub & HTML5 Web Arcade Starter Collection';
+        document.getElementById('admin-publish-password').value = '';
+        document.getElementById('admin-publish-error').classList.add('hidden');
+        document.getElementById('modal-admin-publish').classList.remove('hidden');
+        setTimeout(() => document.getElementById('admin-publish-password').focus(), 60);
+
+        playSoundEffect('click');
+        speakAI('Are you an admin? Password please to install demo arcade links.', 'asian');
+      }
+
+      function closeAdminPublishModal() {
+        document.getElementById('modal-admin-publish').classList.add('hidden');
+        document.getElementById('admin-publish-password').value = '';
+        pendingPublishItem = null;
+        pendingSeedBatch = false;
+      }
+
+      function executeVerifiedPublish() {
+        if (savedGames.length >= MAX_BOOKMARKS) {
+          closeAdminPublishModal();
+          playSoundEffect('error');
+          document.getElementById('modal-exceeded').classList.remove('hidden');
+          speakAI('You are exceeded! Maximum 1,000 games already stored.', 'female');
+          return;
+        }
+
+        if (pendingSeedBatch) {
+          const demoPack = [
+            { title: 'Hextris Neon Puzzle (GitHub)', url: 'https://hextris.github.io/hextris/' },
+            { title: '2048 Cyber Matrix (GitHub)', url: 'https://play2048.co/' },
+            { title: 'Clumsy Bird VR Arcade (GitHub)', url: 'https://ellisonleao.github.io/clumsy-bird/' },
+            { title: 'Astray 3D Maze WebGL (GitHub)', url: 'https://wwwtyro.github.io/Astray/' },
+            { title: 'Pac-Man Retro Web Portal', url: 'https://masonicgit.github.io/pacman/' }
+          ];
+
+          let addedCount = 0;
+          for (const item of demoPack) {
+            if (savedGames.length >= MAX_BOOKMARKS) break;
+            savedGames.push({
+              id: 'game_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+              slotNumber: savedGames.length + 1,
+              title: item.title,
+              url: item.url,
+              publishedAt: getCurrentRealtimeStamp()
+            });
+            addedCount++;
+          }
+
+          persistGames();
+          closeAdminPublishModal();
+          renderAllViews();
+          playSoundEffect('publish');
+          triggerFireworksBurst();
+          showToast(`Published ${addedCount} Demo Arcade Games permanently! (${savedGames.length}/1,000)`, '🚀');
+          speakAI(
+            `Admin verified. ${addedCount} games permanently published. Total bookmarks now ${savedGames.length} of 1,000.`,
+            'asian'
+          );
+          return;
+        }
+
+        if (pendingPublishItem) {
+          const newEntry = {
+            id: 'game_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+            slotNumber: savedGames.length + 1,
+            title: pendingPublishItem.title,
+            url: pendingPublishItem.url,
+            publishedAt: getCurrentRealtimeStamp()
+          };
+
+          savedGames.push(newEntry);
+          persistGames();
+
+          document.getElementById('input-game-title').value = '';
+          document.getElementById('input-game-url').value = '';
+          closeAdminPublishModal();
+          renderAllViews();
+
+          playSoundEffect('publish');
+          triggerFireworksBurst();
+          showToast(`Permanently Published #${newEntry.slotNumber}: ${newEntry.title}`, '🎉');
+          speakAI(
+            `Admin verified. ${newEntry.title} permanently saved at bookmark ${newEntry.slotNumber} of 1,000.`,
+            'male'
+          );
+        }
+      }
+
+      // =========================================================================
+      // 8. 1 PESO = 1 GAME PAYMENT GATE & ACTIVE 3D VR PORTAL SESSION
+      // =========================================================================
+      function openPaymentUnlockModal(game) {
+        selectedGameForPayment = game;
+        document.getElementById('pay-modal-game-title').textContent = `#${formatExactNumber(game.slotNumber)} — ${game.title}`;
+        document.getElementById('pay-modal-game-url').textContent = game.url;
+        document.getElementById('player-name-input').value = '';
+        document.getElementById('payment-admin-password').value = '';
+        document.getElementById('payment-unlock-error').classList.add('hidden');
+        document.getElementById('modal-payment-unlock').classList.remove('hidden');
+
+        setTimeout(() => document.getElementById('player-name-input').focus(), 60);
+        playSoundEffect('click');
+        speakAI(
+          `1 Peso equals 1 game at a time. Enter player name and pay 1 Peso to the admin to unlock ${game.title}.`,
+          'female'
+        );
+      }
+
+      function closePaymentUnlockModal() {
+        document.getElementById('modal-payment-unlock').classList.add('hidden');
+        document.getElementById('payment-admin-password').value = '';
+        selectedGameForPayment = null;
+      }
+
+      function launchPaidGamePortal(game, playerName) {
+        closePaymentUnlockModal();
+        playSoundEffect('coin');
+        triggerFireworksBurst();
+
+        // Initialize active 1-game session telemetry
+        activeSession = {
+          gameId: game.id,
+          gameTitle: game.title,
+          gameUrl: game.url,
+          playerName: playerName.trim(),
+          level: 1,
+          highScore: 100,
+          startedAt: getCurrentRealtimeStamp()
+        };
+
+        document.getElementById('portal-active-title').textContent = game.title;
+        document.getElementById('portal-active-player').textContent = activeSession.playerName;
+        document.getElementById('portal-active-url').textContent = game.url;
+        document.getElementById('portal-external-tab-link').href = game.url;
+        document.getElementById('telemetry-level-slider').value = 1;
+        updateActiveTelemetryUI();
+
+        // Load URL into embedded iframe
+        const iframe = document.getElementById('game-portal-iframe');
+        iframe.src = game.url;
+
+        // Default to embedded web link view (user can toggle built-in simulator anytime)
+        showingBuiltinSim = false;
+        document.getElementById('builtin-arcade-sim').classList.add('hidden');
+
+        document.getElementById('modal-active-portal').classList.remove('hidden');
+
+        // Start AI Hardware Brain background telemetry ticker while playing
+        clearInterval(scoreTickerInterval);
+        scoreTickerInterval = setInterval(() => {
+          if (!activeSession) return;
+          activeSession.highScore += 50;
+          updateActiveTelemetryUI();
+        }, 3000);
+
+        speakAI(
+          `1 Peso payment verified for ${activeSession.playerName}. Launching ${game.title}. Click outside the portal anytime to end session.`,
+          'asian'
+        );
+      }
+
+      function updateActiveTelemetryUI() {
+        if (!activeSession) return;
+        document.getElementById('telemetry-level-display').textContent = `${activeSession.level} / 100`;
+        document.getElementById('telemetry-score-display').textContent = formatExactNumber(activeSession.highScore);
+      }
+
+      /**
+       * Terminates the active game portal (either via button or clicking outside the portal frame)
+       * and permanently records the session in Realtime Stamp History.
+       */
+      function finalizeAndCloseActivePortal(statusLabel) {
+        if (!activeSession) return;
+
+        clearInterval(scoreTickerInterval);
+        scoreTickerInterval = null;
+
+        const record = {
+          id: 'hist_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          timestamp: getCurrentRealtimeStamp(),
+          playerName: activeSession.playerName,
+          gameId: activeSession.gameId,
+          gameTitle: activeSession.gameTitle,
+          gameUrl: activeSession.gameUrl,
+          status: statusLabel,
+          level: activeSession.level,
+          highScore: activeSession.highScore,
+          pesoPaid: 1
+        };
+
+        sessionHistory.push(record);
+        persistHistory();
+
+        const finishedPlayer = activeSession.playerName;
+        const finishedGame = activeSession.gameTitle;
+        const finishedLevel = activeSession.level;
+        const finishedScore = formatExactNumber(activeSession.highScore);
+
+        activeSession = null;
+
+        // Clear iframe and hide portal modal
+        const iframe = document.getElementById('game-portal-iframe');
+        iframe.src = 'about:blank';
+        document.getElementById('modal-active-portal').classList.add('hidden');
+
+        renderAllViews();
+        playSoundEffect('publish');
+        triggerFireworksBurst();
+
+        showToast(
+          `Saved to History: ${finishedPlayer} • ${statusLabel} • Level ${finishedLevel} • Score ${finishedScore}`,
+          '💾'
+        );
+
+        speakAI(
+          `AI Hardware Brain synced. ${finishedPlayer} finished ${finishedGame} with status ${statusLabel}, reaching level ${finishedLevel} and highscore ${finishedScore}. Permanently saved to history.`,
+          'auto'
+        );
+      }
+
+      // =========================================================================
+      // 9. EVENT LISTENERS (INCLUDING STRICT CLICK-OUTSIDE DISMISSAL)
+      // =========================================================================
+      function bindUIEvents() {
+        // Navigation Tabs
+        document.getElementById('nav-publish').addEventListener('click', () => switchSection('publish'));
+        document.getElementById('nav-playlist').addEventListener('click', () => {
+          switchSection('playlist');
+          speakAI('Playlist Game Settings opened. Click Viral Load to browse Operators.', 'auto');
+        });
+        document.getElementById('nav-operators').addEventListener('click', () => {
+          switchSection('operators');
+          speakAI('Operators Portal active. Pay 1 Peso per game to unlock.', 'auto');
+        });
+        document.getElementById('nav-history').addEventListener('click', () => {
+          switchSection('history');
+          speakAI('Realtime current stamp history and highscores loaded from permanent local storage.', 'auto');
+        });
+
+        // Audio Synth Toggle
+        document.getElementById('btn-toggle-audio').addEventListener('click', () => {
+          synthEnabled = !synthEnabled;
+          const icon = document.getElementById('audio-icon');
+          const label = document.getElementById('audio-label');
+          if (synthEnabled) {
+            ensureAudioContext();
+            startBackgroundSynth();
+            icon.textContent = '🔊';
+            label.textContent = 'SYNTH ON';
+            playSoundEffect('click');
+          } else {
+            icon.textContent = '🔇';
+            label.textContent = 'SYNTH OFF';
+          }
+        });
+
+        // AI Voice Persona Cycle
+        document.getElementById('btn-cycle-voice').addEventListener('click', () => {
+          voiceModeIndex = (voiceModeIndex + 1) % VOICE_MODES.length;
+          const modeLabel = VOICE_MODES[voiceModeIndex];
+          document.getElementById('voice-mode-label').textContent = `AI: ${modeLabel}`;
+          playSoundEffect('click');
+          if (modeLabel !== 'VOICE OFF') {
+            speakAI(`AI Voice switched to ${modeLabel} mode.`, 'auto');
+          }
+        });
+
+        // Publish Form Submit -> Opens Admin Password Dialog
+        document.getElementById('publish-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const title = document.getElementById('input-game-title').value.trim();
+          const url = document.getElementById('input-game-url').value.trim();
+          if (!title || !url) return;
+          initiatePublishFlow(title, url);
+        });
+
+        // Demo Seed Pack Button -> Also requires Admin Password
+        document.getElementById('btn-seed-demo').addEventListener('click', () => {
+          initiateDemoSeedFlow();
+        });
+
+        document.getElementById('btn-goto-playlist-shortcut').addEventListener('click', () => {
+          switchSection('playlist');
+        });
+
+        // Verify Admin Password Form (Strict 'codegeas' check)
+        document.getElementById('form-admin-publish-verify').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const entered = document.getElementById('admin-publish-password').value;
+          if (entered === ADMIN_SECRET) {
+            executeVerifiedPublish();
+          } else {
+            playSoundEffect('error');
+            document.getElementById('admin-publish-error').classList.remove('hidden');
+            document.getElementById('admin-publish-password').value = '';
+            speakAI('Access denied! Wrong admin password. Only the admin can publish.', 'male');
+          }
+        });
+
+        document.getElementById('btn-cancel-admin-publish').addEventListener('click', () => {
+          playSoundEffect('click');
+          closeAdminPublishModal();
+        });
+
+        // CLICK OUTSIDE MODAL 1 (Admin Publish Dialog) -> Closes Immediately
+        document.getElementById('modal-admin-publish').addEventListener('pointerdown', (e) => {
+          if (e.target.id === 'modal-admin-publish') {
+            playSoundEffect('click');
+            closeAdminPublishModal();
+          }
+        });
+
+        // Playlist Search & VIRAL LOAD Button
+        document.getElementById('playlist-search-input').addEventListener('input', renderPlaylistSettings);
+        document.getElementById('btn-viral-load').addEventListener('click', () => {
+          playSoundEffect('publish');
+          triggerFireworksBurst();
+          switchSection('operators');
+          showToast('VIRAL LOAD COMPLETE! Operators Portals Ready (₱1 Peso = 1 Game)', '⚡');
+          speakAI('Viral Load activated! Operators portal is now open. Pay 1 Peso to play any game.', 'female');
+        });
+
+        // Operators Search & Back Button
+        document.getElementById('operators-search-input').addEventListener('input', renderOperatorsPortal);
+        document.getElementById('btn-back-to-settings').addEventListener('click', () => switchSection('playlist'));
+
+        // Payment Unlock Form (1 Peso = 1 Game at a Time)
+        document.getElementById('form-payment-unlock').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const playerName = document.getElementById('player-name-input').value.trim();
+          const adminPass = document.getElementById('payment-admin-password').value;
+
+          if (!playerName) return;
+
+          if (adminPass === ADMIN_SECRET && selectedGameForPayment) {
+            launchPaidGamePortal(selectedGameForPayment, playerName);
+          } else {
+            playSoundEffect('error');
+            document.getElementById('payment-unlock-error').classList.remove('hidden');
+            document.getElementById('payment-admin-password').value = '';
+            speakAI('Invalid admin password! Please pay 1 Peso to the admin to unlock this game.', 'male');
+          }
+        });
+
+        document.getElementById('btn-cancel-payment').addEventListener('click', () => {
+          playSoundEffect('click');
+          closePaymentUnlockModal();
+        });
+
+        // CLICK OUTSIDE MODAL 2 (Payment Unlock Dialog) -> Closes Immediately
+        document.getElementById('modal-payment-unlock').addEventListener('pointerdown', (e) => {
+          if (e.target.id === 'modal-payment-unlock') {
+            playSoundEffect('click');
+            closePaymentUnlockModal();
+          }
+        });
+
+        // CLICK OUTSIDE MODAL 3 (Active Game Portal) -> Immediately terminates game & saves to History!
+        document.getElementById('modal-active-portal').addEventListener('pointerdown', (e) => {
+          if (e.target.id === 'modal-active-portal') {
+            finalizeAndCloseActivePortal('PORTAL CLOSED (CLICKED OUTSIDE)');
+          }
+        });
+
+        // Active Portal Controls (Levels 1-100, Score, Simulator Toggle, Status Buttons)
+        document.getElementById('telemetry-level-slider').addEventListener('input', (e) => {
+          if (!activeSession) return;
+          activeSession.level = Number(e.target.value);
+          updateActiveTelemetryUI();
+        });
+
+        document.getElementById('btn-add-score').addEventListener('click', () => {
+          if (!activeSession) return;
+          activeSession.highScore += 1250;
+          if (activeSession.level < 100 && activeSession.highScore % 2500 === 0) {
+            activeSession.level += 1;
+            document.getElementById('telemetry-level-slider').value = activeSession.level;
+          }
+          playSoundEffect('coin');
+          updateActiveTelemetryUI();
+        });
+
+        document.getElementById('btn-switch-builtin-sim').addEventListener('click', () => {
+          showingBuiltinSim = !showingBuiltinSim;
+          const simEl = document.getElementById('builtin-arcade-sim');
+          simEl.classList.toggle('hidden', !showingBuiltinSim);
+          playSoundEffect('click');
+        });
+
+        // Interactive Built-in Simulator Orb Click
+        document.getElementById('sim-target-orb').addEventListener('click', () => {
+          if (!activeSession) return;
+          activeSession.highScore += 500;
+          if (activeSession.level < 100) {
+            activeSession.level += 1;
+            document.getElementById('telemetry-level-slider').value = activeSession.level;
+          }
+          updateActiveTelemetryUI();
+          playSoundEffect('coin');
+
+          const orb = document.getElementById('sim-target-orb');
+          orb.style.top = 10 + Math.random() * 70 + '%';
+          orb.style.left = 10 + Math.random() * 75 + '%';
+        });
+
+        document.getElementById('btn-exit-portal-save').addEventListener('click', () => {
+          finalizeAndCloseActivePortal('SAVED & EXITED PORTAL');
+        });
+
+        document.getElementById('btn-status-resume').addEventListener('click', () => {
+          finalizeAndCloseActivePortal('RESUMED SESSION');
+        });
+
+        document.getElementById('btn-status-gameover').addEventListener('click', () => {
+          finalizeAndCloseActivePortal('GAME OVER');
+        });
+
+        document.getElementById('btn-status-complete').addEventListener('click', () => {
+          finalizeAndCloseActivePortal('COMPLETED GAME');
+        });
+
+        // Capacity Exceeded Modal Close & Click-Outside
+        document.getElementById('btn-close-exceeded').addEventListener('click', () => {
+          document.getElementById('modal-exceeded').classList.add('hidden');
+        });
+        document.getElementById('modal-exceeded').addEventListener('pointerdown', (e) => {
+          if (e.target.id === 'modal-exceeded') {
+            document.getElementById('modal-exceeded').classList.add('hidden');
+          }
+        });
+      }
+
+      // =========================================================================
+      // 10. REALTIME CLOCK & HTML SANITIZATION
+      // =========================================================================
+      function startLiveClock() {
+        const clockEl = document.getElementById('live-clock-display');
+        const tick = () => {
+          if (clockEl) clockEl.textContent = 'REALTIME STAMP: ' + getCurrentRealtimeStamp();
+        };
+        tick();
+        setInterval(tick, 1000);
+      }
+
+      function escapeHTML(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+    })();
+  </script>
+</body>
+</html>
